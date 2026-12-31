@@ -24,6 +24,8 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:7px 8px;border:1p
 #f3{grid-template-columns:3fr 0.7fr 0.9fr}
 @media(max-width:650px){#f3{grid-template-columns:1fr 1fr}}
 #f4{grid-template-columns:0.85fr 1.15fr 0.85fr 1.15fr}
+#payGrid{grid-template-columns:1.3fr 0.7fr 0.7fr 1.3fr}
+@media(max-width:650px){#payGrid{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){#f4{grid-template-columns:1fr 1fr}}
 </style></head><body><div class="wrap">
 <div class="head"><h1>नेपाल बीउ व्यवसायी संघ (सियान)</h1><p>Seed Entrepreneurs' Association of Nepal (SEAN)</p></div>
@@ -61,11 +63,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:7px 8px;border:1p
 <h2>२. व्यवसायको विवरण</h2><div class="grid" id="f2"></div>
 <h2>३. कम्पनी / फर्म / संस्थाको दर्ता विवरण</h2><div class="grid" id="f3"></div>
 <h2>४. रुजु / चेक</h2><div class="grid" id="f4"></div>
-<div class="grid" style="margin-top:14px"><div><label>शीर्षक</label><select id="fee1"><option value="">छान्नुहोस्</option><option>नवीकरण शुल्क</option><option>सदस्यता शुल्क</option><option>जरिबाना शुल्क</option><option>कारबाही शुल्क</option></select></div><div><label>रसिद नं.</label><input id="rasid1" type="number" inputmode="numeric" placeholder="अङ्क मात्र"></div><div><label>भुक्तानीको प्रकार</label><select id="khalti1"><option value="">छान्नुहोस्</option><option>चेक</option><option>ड्राफ्ट</option><option>बैंक ट्रान्सफर</option><option>खल्ती</option><option>ई-सेवा</option></select></div></div>
-<div style="margin-top:14px;border:1px solid #bbb;padding:10px;border-radius:8px">
-<label>आफ्नो आवेदनको अवस्था हेर्नुहोस् (Phone नं. हाल्नुहोस्)</label>
-<div style="display:flex;gap:8px"><input id="chkPhone"><button type="button" onclick="checkStatus()" style="padding:8px 16px;border:0;border-radius:8px;background:#14532d;color:#fff;cursor:pointer">हेर्नुहोस्</button></div>
-<p id="chkMsg"></p></div>
+<div class="grid" id="payGrid" style="margin-top:14px"><div><label>शीर्षक</label><select id="fee1"><option value="">छान्नुहोस्</option><option>नवीकरण शुल्क</option><option>सदस्यता शुल्क</option><option>जरिबाना शुल्क</option><option>कारबाही शुल्क</option></select></div><div><label>रसिद नं.</label><input id="rasid1" type="number" inputmode="numeric" placeholder="अङ्क मात्र"></div><div><label>रकम रु.</label><input id="rakam1" type="number" inputmode="numeric" placeholder="अङ्क मात्र"></div><div><label>भुक्तानीको प्रकार</label><select id="khalti1"><option value="">छान्नुहोस्</option><option>चेक</option><option>ड्राफ्ट</option><option>बैंक ट्रान्सफर</option><option>खल्ती</option><option>ई-सेवा</option><option>नगद</option></select></div></div>
 <div style="margin-top:14px;background:#f0fdf4;padding:10px;border-radius:8px">
 <label style="font-weight:400"><input type="checkbox" id="declare" style="width:auto"> माथि दिएको सबै विवरण ठीक छ भनी घोषणा गर्दछु।</label></div>
 <button class="btn" onclick="submitForm()">आवेदन पेश गर्नुहोस्</button><p id="msg"></p>
@@ -96,7 +94,7 @@ if(n=="प्रदेश")return `<div><label>${n}</label><select data-f="${n}"
 if(n=="जिल्ला")return `<div><label>${n}</label><select data-f="${n}" id="dist" onchange="fillLocal()"><option value="">पहिला प्रदेश छान्नुहोस्</option></select></div>`;
 if(n.startsWith("गा.पा"))return `<div><label>${n}</label><select data-f="${n}" id="local"><option value="">पहिला जिल्ला छान्नुहोस्</option></select></div>`;
 if(n=="रुजु गर्ने"||n=="चेक गर्ने")return `<div><label>${n}</label><select data-f="${n}"><option value="">छान्नुहोस्</option><option>अध्यक्ष (जिल्ला समन्वय समिति)</option><option>उपाध्यक्ष (जिल्ला समन्वय समिति)</option><option>सचिव (जिल्ला समन्वय समिति)</option><option>सदस्य (जिल्ला समन्वय समिति)</option><option>कोषाध्यक्ष (जिल्ला समन्वय समिति)</option></select></div>`;
-if(n=="नेपाल सरकारमा दर्ता भएको कार्यालय")return `<div><label>${n}</label><select data-f="${n}"><option value="">छान्नुहोस्</option><option>जिल्ला प्रशासन कार्यालय</option><option>घरेलु तथा साना उद्योग कार्यालय</option><option>उद्योग विभाग</option><option>कम्पनी रजिस्ट्रारको कार्यालय</option><option>वाणिज्य, आपूर्ति तथा उपभोक्ता संरक्षण विभाग</option><option>सहकारी विभाग</option><option>कृषि ज्ञान केन्द्र</option><option>पशु सेवा कार्यालय</option><option>आन्तरिक राजस्व कार्यालय</option><option>नगरपालिका / गाउँपालिका</option><option>अन्य</option></select></div>`;
+if(n=="नेपाल सरकारमा दर्ता भएको कार्यालय")return `<div><label>${n}</label><select data-f="${n}"><option value="">छान्नुहोस्</option><option>जिल्ला प्रशासन कार्यालय</option><option>घरेलु तथा साना उद्योग कार्यालय</option><option>उद्योग विभाग</option><option>कम्पनी रजिस्ट्रारको कार्यालय</option><option>वाणिज्य, आपूर्ति तथा उपभोक्ता संरक्षण विभाग</option><option>वडा कार्यालय</option><option>अन्य</option></select></div>`;
 return `<div><label>${n.replace(" सचिव","")}</label><input data-f="${n}"></div>`}).join("");
 const DIST={"कोशी प्रदेश":["ताप्लेजुङ","पाँचथर","इलाम","झापा","मोरङ","सुनसरी","धनकुटा","तेह्रथुम","संखुवासभा","भोजपुर","सोलुखुम्बु","ओखलढुङ्गा","खोटाङ","उदयपुर"],"मधेश प्रदेश":["सप्तरी","सिराहा","धनुषा","महोत्तरी","सर्लाही","रौतहट","बारा","पर्सा"],"बागमती प्रदेश":["दोलखा","रामेछाप","सिन्धुली","रसुवा","धादिङ","नुवाकोट","काठमाडौँ","भक्तपुर","ललितपुर","काभ्रेपलाञ्चोक","सिन्धुपाल्चोक","मकवानपुर","चितवन"],"गण्डकी प्रदेश":["गोरखा","लमजुङ","तनहुँ","स्याङ्जा","कास्की","मनाङ","मुस्ताङ","म्याग्दी","पर्वत","बागलुङ","नवलपुर"],"लुम्बिनी प्रदेश":["रुपन्देही","कपिलवस्तु","पाल्पा","अर्घाखाँची","गुल्मी","रुकुम पूर्व","रोल्पा","प्युठान","दाङ","बाँके","बर्दिया","नवलपरासी पश्चिम"],"कर्णाली प्रदेश":["डोल्पा","मुगु","हुम्ला","जुम्ला","कालिकोट","दैलेख","जाजरकोट","रुकुम पश्चिम","सल्यान","सुर्खेत"],"सुदूरपश्चिम प्रदेश":["बाजुरा","बझाङ","दार्चुला","बैतडी","डडेल्धुरा","डोटी","अछाम","कैलाली","कञ्चनपुर"]};
 prov.innerHTML='<option value="">छान्नुहोस्</option>'+Object.keys(DIST).map(x=>`<option>${x}</option>`).join("");
@@ -105,7 +103,7 @@ function deep(o,a){if(Array.isArray(o))o.forEach(x=>deep(x,a));else if(o&&typeof
 Promise.all([fetch(CDN+"districts.json").then(r=>r.json()),fetch(CDN+"local_levels.json").then(r=>r.json())]).then(([d,l])=>{deep(d,[]).forEach(x=>{if(x.code&&!x.district_code)DCODES[x.name_ne]=x.code});LOCALS=deep(l,[]).filter(x=>x.district_code);if(dist.value)fillLocal();if(dist2.value)fillLocal2()}).catch(e=>{local.innerHTML='<option>लोड भएन</option>'});
 function fillDist(){dist.innerHTML='<option value="">छान्नुहोस्</option>'+(DIST[prov.value]||[]).map(x=>`<option>${x}</option>`).join("");local.innerHTML='<option value="">पहिला जिल्ला छान्नुहोस्</option>'}
 function fillLocal(){let key=Object.keys(DCODES).find(k=>k.replace(/ँ/g,"ं")==dist.value.replace(/ँ/g,"ं"));let c=DCODES[key];let items=LOCALS.filter(x=>x.district_code==c);local.innerHTML=items.length?'<option value="">छान्नुहोस्</option>'+items.map(x=>`<option>${x.name_ne}</option>`).join(""):'<option value="">लोड हुँदै छ, एकछिन पर्खनुहोस्</option>'}
-function tab(n){p1.style.display=n==1?"":"none";p2.style.display=n==2?"":"none";t1.className=n==1?"on":"";t2.className=n==2?"on":"";if(n==2)loadRows()}
+function tab(n){if(n==2&&!localStorage.getItem("sean_token")){alert("यो केन्द्रबाट मात्र हेर्न मिल्छ");return}p1.style.display=n==1?"":"none";p2.style.display=n==2?"":"none";t1.className=n==1?"on":"";t2.className=n==2?"on":"";if(n==2)loadRows()}
 function prev(i,id){let f=i.files[0];if(f){let im=document.getElementById(id);im.style.display="";im.src=URL.createObjectURL(f);if(id=="ph")unlock()}}
 function lockForm(){document.querySelectorAll("#p1 input,#p1 select,#p1 button").forEach(e=>{if(e.id!="photo")e.disabled=true})}
 function unlock(){document.querySelectorAll("#p1 input,#p1 select,#p1 button").forEach(e=>e.disabled=false)}
@@ -114,7 +112,7 @@ async function compress(file){if(!file)return null;let img=await createImageBitm
 async function upload(file){let b=await compress(file);if(!b)return null;let fd=new FormData();fd.append("file",b,"photo.jpg");let r=await fetch(API+"/user-files/upload-file/",{method:"POST",headers:{Authorization:"Token "+BASEROW_TOKEN},body:fd});if(!r.ok)throw await r.text();let j=await r.json();return[{name:j.name}]}
 async function submitForm(){if(!declare.checked){msg.textContent="पहिला सबै विवरण ठीक छ भन्ने tick लगाउनुहोस्।";return}msg.textContent="पठाउँदै छ...";try{
 let d={};document.querySelectorAll("[data-f]").forEach(i=>{if(i.value)d[i.dataset.f]=i.value});
-d["Applicant_Name"]=d["नाम:"]||"";let fv=document.getElementById("fee1").value,rv=document.getElementById("rasid1").value,kv=document.getElementById("khalti1").value;if(fv)d["शीर्षक"]=fv;if(rv)d["रसिद नं."]=Number(rv);if(kv)d["भुक्तानीको प्रकार"]=kv;let docs=[...document.querySelectorAll(".docchk:checked")].map(x=>x.value);if(docs.length)d["संलग्न कागजातहरू"]=docs.join(", "); 
+d["Applicant_Name"]=d["नाम:"]||"";let fv=document.getElementById("fee1").value,rv=document.getElementById("rasid1").value,kv=document.getElementById("khalti1").value;if(fv)d["शीर्षक"]=fv;if(rv)d["रसिद नं."]=Number(rv);if(kv)d["भुक्तानीको प्रकार"]=kv;let av=document.getElementById("rakam1").value;if(av)d["Rakam Ru"]=Number(av);let docs=[...document.querySelectorAll(".docchk:checked")].map(x=>x.value);if(docs.length)d["संलग्न कागजातहरू"]=docs.join(", "); 
 let ph=await upload(photo.files[0]);if(ph)d["सदस्यको फोटो"]=ph;
 let dcArr=[];for(let f of [...doc2.files]){let u=await upload(f);if(u)dcArr.push(u[0])}if(dcArr.length)d["संलग्न कागजात"]=dcArr;
 let r=await fetch(`${API}/database/rows/table/${TABLE_ID}/?user_field_names=true`,{method:"POST",headers:{Authorization:"Token "+BASEROW_TOKEN,"Content-Type":"application/json"},body:JSON.stringify(d)});
@@ -133,8 +131,6 @@ ${done?`<p><b>✅ Accept भयो:</b> ${done} (${r["मिति"]||""})</p>`:
 <label>स्वीकृत गर्ने (केन्द्रीय अध्यक्ष)</label><input id="a${r.id}"><label>मिति</label><input id="d${r.id}" type="date">
 <button class="btn" onclick="approve(${r.id})">Accept गर्नुहोस्</button>`}
 <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" onclick="showDetail(Math.max(0,cur-1))">⬅ अगाडिको</button><button class="btn" onclick="showDetail(Math.min(rows.length-1,cur+1))">पछाडिको ➡</button></div></div>`}
-async function checkStatus(){chkMsg.textContent="हेर्दै छ...";try{let r=await fetch(`${API}/database/rows/table/${TABLE_ID}/?user_field_names=true&size=200`,{headers:{Authorization:"Token "+BASEROW_TOKEN}});let j=await r.json();let me=j.results.find(x=>(x.Phone||"")==chkPhone.value.trim());
-chkMsg.textContent=!me?"यो Phone नं. को आवेदन भेटिएन।":me["संघमा सदस्यता आवद्ध भएको स्वीकृत गर्ने केन्द्रीय अध्यक्ष"]?"🎉 तपाईंको आवेदन Accept भयो। संघमा सम्पर्क गर्नुहोस्।":"तपाईंको आवेदन केन्द्रमा पुगेको छ, Accept हुन बाँकी छ।"}catch(e){chkMsg.textContent="Error: "+e}}
 async function approve(id){let d={"संघमा सदस्यता आवद्ध भएको स्वीकृत गर्ने केन्द्रीय अध्यक्ष":document.getElementById("a"+id).value,"मिति":document.getElementById("d"+id).value};
 let r=await fetch(`${API}/database/rows/table/${TABLE_ID}/${id}/?user_field_names=true`,{method:"PATCH",headers:{Authorization:"Token "+BASEROW_TOKEN,"Content-Type":"application/json"},body:JSON.stringify(d)});
 if(!r.ok)alert("Error: "+await r.text());else loadRows()}
