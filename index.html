@@ -103,7 +103,7 @@ function deep(o,a){if(Array.isArray(o))o.forEach(x=>deep(x,a));else if(o&&typeof
 Promise.all([fetch(CDN+"districts.json").then(r=>r.json()),fetch(CDN+"local_levels.json").then(r=>r.json())]).then(([d,l])=>{deep(d,[]).forEach(x=>{if(x.code&&!x.district_code)DCODES[x.name_ne]=x.code});LOCALS=deep(l,[]).filter(x=>x.district_code);if(dist.value)fillLocal();if(dist2.value)fillLocal2()}).catch(e=>{local.innerHTML='<option>लोड भएन</option>'});
 function fillDist(){dist.innerHTML='<option value="">छान्नुहोस्</option>'+(DIST[prov.value]||[]).map(x=>`<option>${x}</option>`).join("");local.innerHTML='<option value="">पहिला जिल्ला छान्नुहोस्</option>'}
 function fillLocal(){let key=Object.keys(DCODES).find(k=>k.replace(/ँ/g,"ं")==dist.value.replace(/ँ/g,"ं"));let c=DCODES[key];let items=LOCALS.filter(x=>x.district_code==c);local.innerHTML=items.length?'<option value="">छान्नुहोस्</option>'+items.map(x=>`<option>${x.name_ne}</option>`).join(""):'<option value="">लोड हुँदै छ, एकछिन पर्खनुहोस्</option>'}
-function tab(n){if(n==2&&!localStorage.getItem("sean_token")){alert("यो केन्द्रबाट मात्र हेर्न मिल्छ");return}p1.style.display=n==1?"":"none";p2.style.display=n==2?"":"none";t1.className=n==1?"on":"";t2.className=n==2?"on":"";if(n==2)loadRows()}
+function tab(n){p1.style.display=n==1?"":"none";p2.style.display=n==2?"":"none";t1.className=n==1?"on":"";t2.className=n==2?"on":"";if(n==2&&localStorage.getItem("sean_token"))loadRows()}
 function prev(i,id){let f=i.files[0];if(f){let im=document.getElementById(id);im.style.display="";im.src=URL.createObjectURL(f);if(id=="ph")unlock()}}
 function lockForm(){document.querySelectorAll("#p1 input,#p1 select,#p1 button").forEach(e=>{if(e.id!="photo")e.disabled=true})}
 function unlock(){document.querySelectorAll("#p1 input,#p1 select,#p1 button").forEach(e=>e.disabled=false)}
@@ -131,6 +131,7 @@ ${done?`<p><b>✅ Accept भयो:</b> ${done} (${r["मिति"]||""})</p>`:
 <label>स्वीकृत गर्ने (केन्द्रीय अध्यक्ष)</label><input id="a${r.id}"><label>मिति</label><input id="d${r.id}" type="date">
 <button class="btn" onclick="approve(${r.id})">Accept गर्नुहोस्</button>`}
 <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" onclick="showDetail(Math.max(0,cur-1))">⬅ अगाडिको</button><button class="btn" onclick="showDetail(Math.min(rows.length-1,cur+1))">पछाडिको ➡</button></div></div>`}
+
 async function approve(id){let d={"संघमा सदस्यता आवद्ध भएको स्वीकृत गर्ने केन्द्रीय अध्यक्ष":document.getElementById("a"+id).value,"मिति":document.getElementById("d"+id).value};
 let r=await fetch(`${API}/database/rows/table/${TABLE_ID}/${id}/?user_field_names=true`,{method:"PATCH",headers:{Authorization:"Token "+BASEROW_TOKEN,"Content-Type":"application/json"},body:JSON.stringify(d)});
 if(!r.ok)alert("Error: "+await r.text());else loadRows()}
